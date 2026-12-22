@@ -1,138 +1,121 @@
-# Amiga Demo Template
+# Defjam Intro
 
-A reusable restoration workspace for Amiga demos by Mr Magoo / Fenzie
-(The Young Ones, later DefJam). Based on the working development setups of
-The Mighty Copperlist and Vortex 42 Party Demo 2.
+**Fenzie / Defjam · Amiga OCS/ECS · 1988**
 
-This private template contains no historical demo binaries, graphics, music,
-Kickstart images or emulator binaries. Replace this README with the production
-README using the outline in [RESTORATION.md](RESTORATION.md).
+A standalone Amiga intro with a waving Defjam logo, a starfield and two synchronized scrollers. This project preserves the intro, not the commercial game.
 
-## Start a project
+![Refined intro running on an emulated PAL A500](assets/preview/refined-a500.png)
 
-1. On GitHub, use **Use this template → Create a new repository**. Choose a
-   production-specific name, e.g. `TYO-Arvika-Demo1`. Keep it private until
-   ready for publication.
-2. Clone the new repository and open its root in VS Code.
-3. Place exactly one unchanged original in `original/`.
-4. Run **Amiga: Initialize Demo** from **Tasks: Run Task**. The task creates
-   `demo.json` with the original's project-relative path and SHA-256.
-5. Run **Amiga: Analyze Original** and open `analysis/generated/report.json`.
-   Follow [RESTORATION.md](RESTORATION.md) before editing `src/main.s`.
+*Refined booted from ADF in Copperline on an A500 with Kickstart 1.3, PAL.*
 
-Neither task asks you to rename the original or edit VS Code settings. The
-existing build and legacy emulator presets still use their `amiga.*` settings.
+## Historical Background
 
-## Debug the original
+Fenzie wrote this intro in 1988 while a member of Defjam. As he recalls, he developed standalone intros and handed them over to the group, whose members supplied release-specific scrolltexts and used them with game releases. He did not choose or even know which game this particular intro would accompany.
 
-Choose **Copperline: Debug Original** in VS Code. Its preparation task checks
-the original from `demo.json` and stages a copy at `build/run/original/demo`.
-Copperline can write to the directory it launches from, so it only sees the
-staging directory, never `original/`. If preparation fails, do not choose
-**Debug Anyway**. The existing Kickstart 1.2/ADF configuration remains separate.
+The surviving version is associated with *Trivial Pursuit – A New Beginning*, a Defjam and Red Sector Inc. release catalogued by [Demozoo](https://demozoo.org/productions/393852/). The archive, `Defjam&RSI-CrTrivialPursuit.dms`, contains the intro alone. Demozoo also lists it on U.G.A Software's December 1988 compilation *Intros 4*. That is a later distribution; the original release day is not established here.
 
-This new configuration starts a HUNK executable with the A500/Kickstart 1.3
-profile and pauses at its entry. An unpacked `payload.raw` is a memory image,
-not a runnable DOS program. For Test The Sprite, set an instruction breakpoint
-at `$4D000` after entry and continue to investigate the unpacker handoff.
+This restoration uses the descriptive title **Defjam Intro**, rather than naming the work after the game it happened to accompany. The historical scroller spells its subtitle “A New Begining”; the preserved and editable display text retains that spelling and its release context.
 
-## Layout
+## The Original Production
 
-```text
-.vscode/        Shared tasks, launch configurations and project settings
-original/       Unmodified historical executable
-analysis/       Disassembly, archival reconstruction and research notes
-assets/         Binary assets consumed by the assembler
-  preview/      PNG, WAV and optional video previews
-src/            Maintained restored assembly
-  main.s        Entry point (initially a smoke test)
-tools/          Verification and production-specific restoration scripts
-build/          Generated locally; ignored by Git
-RESTORATION.md   Restoration workflow and production README outline
-```
+A curved, outlined Defjam logo ripples across the center of the screen over a white starfield. An orange text scroller appears at the top and bottom, framed by thin magenta lines. Both positions display the same scroll. The music plays through Paula while the demo runs; the left mouse button exits.
 
-Empty directories are retained with `.gitkeep`; remove those placeholders when
-adding real files if desired. Keep required `.bin` assets tracked in Git.
-
-## Development environment
-
-Install vasm (`vasmm68k_mot`) and vlink on PATH. For macOS, if your tools are
-installed in `~/Developer/amiga/tools/bin`, add this to `~/.zprofile` and restart
-VS Code:
-
-```sh
-export PATH="$HOME/Developer/amiga/tools/bin:$PATH"
-```
-
-Use VS Code user settings (not repository settings) for machine-specific paths.
-Adjust this example to your own installation. All paths except `amiga.baseDir`
-are relative to that directory.
-
-```jsonc
-{
-    "amiga.baseDir": "/Users/yourname/Developer/amiga",
-    "amiga.copperlineBin": "emulators/Copperline.app/Contents/MacOS/copperline",
-    "amiga.copperlineCtl": "emulators/Copperline.app/Contents/MacOS/copperline-ctl",
-    "amiga.fsUaeBin": "emulators/FS-UAE.app/Contents/MacOS/fs-uae",
-    "amiga.bootstrapRom": "firmwares/amiga-boot-a1000.rom",
-    "amiga.kickstart1.2": "firmwares/kick33180.A500",
-    "amiga.kickstart1.3": "firmwares/kick34005.A500",
-    "amiga.kickstartDisk1.2": "firmwares/kickdisks/kickstart-1.2.adf"
-}
-```
-
-Install the recommended Amiga Assembly extension (`prb28.amiga-assembly`) for
-the debug configuration. Use legally obtained firmware images stored outside
-this repository.
-
-## Build and run
-
-Press **Cmd+Shift+B** to build. Alternatively, from the repository root:
-
-```sh
-mkdir -p build
-vasmm68k_mot -m68000 -Fhunk -linedebug -no-opt -o build/GROUP-Demo-2026.o src/main.s
-vlink -bamigahunk -Bstatic -kick1 -o build/GROUP-Demo-2026 build/GROUP-Demo-2026.o
-```
-
-Replace the sample name with the configured refined filename. The smoke test
-returns immediately to AmigaDOS and deliberately displays nothing.
-
-### Tasks
-
-| Task | Purpose |
+| Version | Location |
 |---|---|
-| Amiga: Prepare | Create build directory |
-| Amiga: Assemble | Assemble main.s |
-| Amiga: Build | Assemble and link refined executable (default) |
-| Amiga: Clean | Remove refined executable and object file; does not remove ADFs |
-| Amiga: ADF Original | Create bootable ADF from original using copperline-ctl |
-| Amiga: ADF Refined | Build and create bootable ADF |
+| **Original** | `original/Defjam&RSI-CrTrivialPursuit.dms`, unchanged |
+| **Refined** | Maintained assembler in `src/`, built as `build/DefJam-2026` |
 
-### Launch configurations
+The supplied disk boots through a startup sequence containing only the command `6`. The Amiga HUNK executable `6` loads companion data from `DEFJAM2`. There is no separate game executable on the supplied filesystem.
 
-| Emulator | Version | Machine | Method |
-|---|---|---|---|
-| FS-UAE | Original | A1000 KS1.2 | Executable as virtual floppy |
-| FS-UAE | Refined | A1000 KS1.2 | Executable as virtual floppy |
-| FS-UAE | Refined | A500 KS1.3 | Executable as virtual floppy |
-| Copperline | Original | A1000 KS1.2 | Bootable ADF |
-| Copperline | Refined | A1000 KS1.2 | Bootable ADF |
-| Copperline | Refined | A500 KS1.3 | Direct --run |
-| Copperline | Refined | A500 KS1.3 | Bootable ADF |
-| Copperline | Refined | A500 KS1.3 | Amiga Assembly debugger |
+## Original Credits
 
-For A1000 Copperline launches, boot Kickstart from its disk and switch to the
-demo ADF when needed. The original configurations need an actual original file.
-Use ADF boot as a compatibility baseline; direct launch may leave different
-hardware state. See [Copperline issue #1155](https://github.com/CopperlineHQ/Copperline/issues/1155).
+- **Code:** [Fenzie](https://demozoo.org/sceners/4077/), who wrote the original intro for Defjam in 1988 and confirmed his authorship during the restoration in December 2026. See also the [Demozoo release record](https://demozoo.org/productions/393852/).
+- **Original group:** Defjam. The surviving release-specific edition carries the Defjam and Red Sector Inc. names.
+- **Music:** [*Ganymed*, credited to Dr. Nobody](https://demozoo.org/music/241712/), per the catalog. The recovered audio data contains a **Beathoven 1.09** banner crediting Thomas Lopatic for the sequencer/synthesizer.
+- **Graphics and release-specific scrolltext:** individual credits remain unconfirmed. The scroll identifies Lorien as a graphics designer in the group roster, but does not specifically attribute the graphics in this intro to him. The text was supplied as part of the group's release process, rather than identifying the intro's original title or authorship.
 
-The tasks, launch and extension configurations are copied unchanged from both
-existing restoration projects. Test compatibility per production; old demos
-may depend on particular machines, Kickstart versions or memory layouts.
+## Original Scrolltext
 
-## Publication
+The scroll opens with the two group names and the title, thanks Psycho Billy II for the original, lists Defjam members and their roles, and greets other groups. Read the [plain-text transcript](docs/original-scrolltext.txt) with normalized casing and spacing. Historical spellings are retained.
 
-Keep generated build outputs, ROMs and machine-local configuration out of Git.
-Review rights to third-party music, graphics and code before making a repository
-public. No blanket licence is included: choose appropriate terms per production.
+The editable build input is `assets/display/scrolltext.txt`. The font uses uppercase glyphs; Refined maps lowercase to uppercase and uses a space for line breaks.
+
+## Technical Overview
+
+- **Copper and Blitter:** Copper waits and register changes shape the logo row by row and set its color gradient. The Blitter moves the logo segments and shifts the bitmap shared by the two scrollers.
+- **Starfield:** the original 60-point integer projection and rotation update the stars in two bitplanes.
+- **Audio:** the recovered Beathoven score, instruments and samples drive Paula. Refined schedules replay through an Exec vertical-blank interrupt server rather than taking ownership of the level-3 interrupt vector.
+- **Memory:** source and references are relocatable. AmigaDOS places the graphics workspace in 36,080 bytes of `BSS_C` and the audio DMA data in 24,454 bytes of `DATA_C`. Graphics and audio no longer depend on particular absolute RAM addresses.
+
+## Restoration Journey
+
+1. Verified the DMS archive, decoded a working ADF and identified the two intro members on its AmigaDOS OFS filesystem.
+2. Translated the intro's backwards decompressor and matched the resulting 237,568-byte image against live emulator RAM at the loader handoff. This was an analysis check, not a requirement for the Refined build.
+3. Reconstructed the display and replay as symbolic 68000 source, separated the assets, and replaced absolute bitplane and Copper addresses with pointers to relocated Chip RAM.
+4. Made the intro an ordinary AmigaDOS executable. It reserves all four channels through audio.device at lowest precedence and refuses active external Paula DMA. On left-click, it removes the replay callback, stops demo DMA, restores the view and audio modulation/interrupt state, releases the channels and Blitter, and returns to DOS.
+
+Kickstart 1.2 exposed an inherited Blitter direction flag: the first clear ran backwards into runtime state. Refined initializes the direction explicitly and waits for idle before touching Blitter registers.
+
+See [the preservation and analysis baseline](analysis/baseline.md) for addresses and evidence.
+
+## Recovered Assets
+
+| Location | Purpose |
+|---|---|
+| `assets/display/defjam-logo.planes` | Original planar logo stored separately from source |
+| `assets/display/scroll-font.planes` | Original bitmap glyph data |
+| `assets/display/scrolltext.txt` | Editable original display wording |
+| `assets/music/*.s8` | Original signed 8-bit Paula sample blocks |
+| `assets/preview/` | Visual references, not assembler inputs |
+
+Browse the [original logo plane](assets/preview/defjam-logo.png) and the [scroll font atlas](assets/preview/scroll-font.png). The playback code uses the recovered score and samples. No soundtrack recording is required by the build.
+
+## Project Structure
+
+- `src/main.s`: AmigaDOS entry, hardware ownership and exit.
+- `src/effects.s`, `src/tables.s`, `src/hardware.i`: graphics, Copper data and symbolic hardware definitions.
+- `src/music.s`: reconstructed replay and score data.
+- `assets/`, `docs/`: build assets, preview and formatted scrolltext.
+- `original/`, `analysis/`: preserved DMS and restoration evidence.
+- `build/`: generated executable, disk images and other local products.
+
+## Build & Run
+
+Install **vasm** (`vasmm68k_mot`) and **vlink** on PATH. The Refined build uses only the source and local assets, not the preserved disk, intermediate analysis files or a separate template checkout.
+
+- **Cmd+Shift+B** runs **Amiga: Build** and produces `build/DefJam-2026`.
+- **Copperline / Refined / A500 / KS1.3** starts the executable directly.
+- **Amiga: ADF Refined** builds `build/DefJam-2026.adf` with `copperline-ctl`.
+- **Amiga: ADF Original** uses Python 3 and xDMS to check and decode the untouched archive into `build/DefJam-Original.adf`.
+- **Left click** to return to AmigaDOS.
+
+For the A1000 profiles, let the Kickstart disk load, then select the demo disk with Cmd+D at the Workbench disk prompt.
+
+Emulator tools and legally obtained firmware are configured in VS Code user settings, not bundled.
+
+## Compatibility & Validation
+
+| Configuration | Evidence |
+|---|---|
+| Copperline 1.4.0, A500 / Kickstart 1.3 / PAL / 512 KiB Chip | Direct launch and ADF boot showed the logo gradient, starfield and both scrollers. The aligned audio preserved the arrangement across loop boundaries with small phase differences. Left-click returned DOS 0; a separate ADF test started and exited twice in the same DOS session. |
+| Copperline 1.4.0, A1000 / Kickstart 1.2 / PAL / 512 KiB Chip | Refined ADF boot, graphics, both audio channels and left-click return to AmigaDOS validated. Original and Refined share the same stereo entrance interval; see the analysis baseline. |
+
+Validation is limited to the profiles listed. Do not infer NTSC, later Kickstart, real-hardware or sample-exact audio compatibility.
+
+## Preservation & Checksums
+
+| Artifact | Size | SHA-256 |
+|---|---:|---|
+| Preserved DMS | 25,819 B | `cb80f89734a5a55379b6de4249563e8c8cdbd6fa55e2397ef53a6d494aa3f0bc` |
+| Decoded ADF | 901,120 B | `dff7915880c42fc49e416f51d48db68327ce3a09737c3c988f6e63f7b80d75c9` |
+| Unpacked intro image | 237,568 B | `526087d22c5396bb879dc0dd2a4215536d9ea0b886d495586eeae15cbd6d6713` |
+
+The unpacked image was captured at `$40000–$79FFF`, at the original entry point `$49000`, and matched the static decode byte for byte. The original DMS is retained without modification. Refined is not intended to reproduce the original executable bytes.
+
+## Acknowledgements & References
+
+- The original Defjam and Red Sector Inc. contributors, and the people named in the scroller.
+- [Demozoo production record](https://demozoo.org/productions/393852/) and [music record](https://demozoo.org/music/241712/).
+- xDMS, IRA, vasm, vlink and [Copperline](https://github.com/CopperlineHQ/Copperline), used in the restoration and validation.
+
+Historical code, graphics and music retain their respective attribution. Preservation does not establish a new license or permission to redistribute them.

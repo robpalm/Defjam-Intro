@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "title": "Defjam Intro",
+  "group": [
+    "Defjam",
+    "Red Sector Inc."
+  ],
+  "year": 1988,
+  "original": {
+    "path": "original/Defjam&RSI-CrTrivialPursuit.dms",
+    "format": "DMS",
+    "size_bytes": 25819,
+    "sha256": "cb80f89734a5a55379b6de4249563e8c8cdbd6fa55e2397ef53a6d494aa3f0bc"
+  },
+  "decoded_adf": {
+    "filename": "DefJam-Original.adf",
+    "format": "AmigaDOS OFS",
+    "size_bytes": 901120,
+    "sha256": "dff7915880c42fc49e416f51d48db68327ce3a09737c3c988f6e63f7b80d75c9"
+  },
+  "members": {
+    "6": {
+      "size_bytes": 1952,
+      "sha256": "277a55b7c62883c45f4776a2d0b926d1d0b4211154ce977e64cdefbda59d0be1"
+    },
+    "DEFJAM2": {
+      "size_bytes": 22892,
+      "sha256": "8029aec349ad9cf185c8951ae528f0c888a3a76081f491e42c990ec344fed735"
+    },
+    "s/startup-sequence": {
+      "size_bytes": 2,
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7"
+    }
+  },
+  "payload": {
+    "load_address_hex": "0x40000",
+    "entry_address_hex": "0x49000",
+    "size_bytes": 237568,
+    "sha256": "526087d22c5396bb879dc0dd2a4215536d9ea0b886d495586eeae15cbd6d6713"
+  },
+  "refined": {
+    "filename": "DefJam-2026",
+    "source": "src/main.s"
+  },
+  "archived_release_title": "Trivial Pursuit – A New Beginning"
+}

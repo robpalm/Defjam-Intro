@@ -2,44 +2,6 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Amiga: Prepare Original for Copperline",
-      "hide": true,
-      "type": "process",
-      "command": "python3",
-      "args": [
-        "tools/analyze-demo.py",
-        "--prepare-original"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Amiga: Initialize Demo",
-      "type": "process",
-      "command": "python3",
-      "args": [
-        "tools/init-demo.py"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Amiga: Analyze Original",
-      "type": "process",
-      "command": "python3",
-      "args": [
-        "tools/analyze-demo.py"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "problemMatcher": []
-    },
-    {
       "label": "Amiga: Prepare",
       "type": "process",
       "command": "mkdir",
@@ -123,18 +85,15 @@
     {
       "label": "Amiga: ADF Original",
       "type": "process",
-      "command": "${config:amiga.baseDir}/${config:amiga.copperlineCtl}",
+      "command": "python3",
       "args": [
-        "exe2adf",
-        "${config:amiga.originalDir}/${config:amiga.originalName}",
-        "--boot",
-        "--out",
-        "${config:amiga.buildDir}/${config:amiga.originalName}.adf"
+        "tools/prepare-original.py",
+        "--build-dir",
+        "${config:amiga.buildDir}"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "dependsOn": "Amiga: Prepare",
       "problemMatcher": []
     },
     {
