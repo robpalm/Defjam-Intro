@@ -10,11 +10,31 @@ A standalone Amiga intro with a waving Defjam logo, a starfield and two synchron
 
 ## Historical Background
 
-Fenzie wrote this intro in 1988 while a member of Defjam. As he recalls, he developed standalone intros and handed them over to the group, whose members supplied release-specific scrolltexts and used them with game releases. He did not choose or even know which game this particular intro would accompany.
+Fenzie recalls writing this intro in July 1988 while a member of Defjam (author recollection, 25 December 2026). The exact first release date remains unknown. As he recalls, he developed standalone intros and handed them over to the group, whose members supplied release-specific scrolltexts and used them with game releases. He did not choose or even know which game this particular intro would accompany.
 
 The surviving version is associated with *Trivial Pursuit – A New Beginning*, a Defjam and Red Sector Inc. release catalogued by [Demozoo](https://demozoo.org/productions/393852/). The archive, `Defjam&RSI-CrTrivialPursuit.dms`, contains the intro alone. Demozoo also lists it on U.G.A Software's December 1988 compilation *Intros 4*. That is a later distribution; the original release day is not established here.
 
 This restoration uses the descriptive title **Defjam Intro**, rather than naming the work after the game it happened to accompany. The historical scroller spells its subtitle “A New Begining”; the preserved and editable display text retains that spelling and its release context.
+
+## Known reuse
+
+Fenzie remembers that the group reused this intro frequently during 1988–89. The following catalog entries have visually matching screenshots: the distinctive rippling outlined Defjam logo, starfield and twin orange scrollers with magenta rules. They are also indexed under the same soundtrack. The earliest dated example found so far is 27 July 1988, consistent with Fenzie's recollection of writing it that summer. This dates known circulation, not the first release. These are visually matching variants rather than verified byte-identical binaries; credits for release-specific text and cracking are distinct from the original intro code.
+
+| Catalog date | Edition |
+| --- | --- |
+| 27 July 1988 | [Dr. T's Midi Recording Studio v1.1](https://demozoo.org/productions/231112/) (CCS & Defjam) |
+| 8 August 1988 | [Bionic Commando](https://demozoo.org/productions/393864/) |
+| 19 August 1988 | [Alien Syndrome](https://demozoo.org/productions/230481/) |
+| November 1988 | [Fish!](https://demozoo.org/productions/240453/) |
+| 1988 | [Trivial Pursuit – A New Beginning](https://demozoo.org/productions/393852/) (the preserved edition) |
+| 1988 | [Reach For The Stars v3.00](https://demozoo.org/productions/393918/) |
+| 1988 | [Questron II v1.1](https://demozoo.org/productions/240484/) |
+| 1988 | [Bomb Jack](https://demozoo.org/productions/240439/) |
+| 1988 | [Dr. T's D110 Editor](https://demozoo.org/productions/393902/) |
+| 1989 | [Amiga Tetris](https://demozoo.org/productions/240432/) (also recognized by Fenzie) |
+| 1989 | [GFA-Basic 3.02](https://demozoo.org/productions/231123/) |
+| 1989 | [TV-Show v1.03](https://demozoo.org/productions/231176/) |
+| 1989 | [TV-Text v1.11](https://demozoo.org/productions/231177/) |
 
 ## The Original Production
 
