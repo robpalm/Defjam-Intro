@@ -43,7 +43,8 @@ A curved, outlined Defjam logo ripples across the center of the screen over a wh
 | Version | Location |
 |---|---|
 | **Original** | `original/Defjam&RSI-CrTrivialPursuit.dms`, unchanged |
-| **Refined** | Maintained assembler in `src/`, built as `build/DefJam-2026` |
+| **Refined** | Maintained assembler on `main`, built as `build/DefJam-2026` |
+| **Director’s Cut** | `feature/directors-cut`: smoother stars and depth-dependent brightness, same build entry point |
 
 The supplied disk boots through a startup sequence containing only the command `6`. The Amiga HUNK executable `6` loads companion data from `DEFJAM2`. There is no separate game executable on the supplied filesystem.
 
@@ -77,6 +78,17 @@ The editable build input is `assets/display/scrolltext.txt`. The font uses upper
 Kickstart 1.2 exposed an inherited Blitter direction flag: the first clear ran backwards into runtime state. Refined initializes the direction explicitly and waits for idle before touching Blitter registers.
 
 See [the preservation and analysis baseline](analysis/baseline.md) for addresses and evidence.
+
+## Director’s Cut (December 2026)
+
+This branch incorporates the previous `feature/smoother_stars` experiment into the current historical restoration. The original and Refined versions remain unchanged on `main`. It retains the logo, twin scrollers, 60 stars and the recovered music/replay.
+
+- **Star motion:** signed Q11.5 coordinates, a rounded reciprocal lookup for perspective and three small shears for radius-preserving rotation; no per-star division. Depth and rotation increments are halved and the rotation-mode durations doubled to keep the approximate original real-time motion.
+- **50 Hz rendering:** both halves of the main loop prepare a star frame in a hidden pair of bitplanes, then publish the pointers at raster line 255. Zero-displacement logo Blitter jobs are skipped to make room for the second star update, without changing the logo artwork or wave schedule.
+- **Star births:** the deterministic seed positions span the 320 × 200 field rather than clustering at the centre. The original three brightness levels become `$444`, `$999` and `$FFF`; far-away newborn stars are more subdued and brighten with age as they move toward the viewer.
+- **Memory:** an additional 16,000-byte Chip RAM buffer pair and a 28,002-byte reciprocal table. The original assets, Copper logo gradient, scroll wording, sound data and replay are unchanged.
+
+On an A500 PAL / Kickstart 1.3 / 512 KiB Chip, all 299 consecutive transitions in a 300-frame capture changed the star image, and a left click returned AmigaDOS return code 0. A1000 PAL / Kickstart 1.2 / 512 KiB Chip also booted the ADF and displayed the intro; a separate clicked run returned to the AmigaDOS prompt. The integer regression tests verify full-screen births, projection rounding and near-constant rotation radius. `RasterProfile equ 1` can display the inherited experimental timing bars; normal builds use `0`.
 
 ## Recovered Assets
 
