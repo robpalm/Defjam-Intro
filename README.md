@@ -10,15 +10,15 @@ A standalone Amiga intro with a waving Defjam logo, a starfield and two synchron
 
 ## Historical Background
 
-Fenzie recalls writing this intro in July 1988 while a member of Defjam (author recollection, 25 December 2026). The exact first release date remains unknown. As he recalls, he developed standalone intros and handed them over to the group, whose members supplied release-specific scrolltexts and used them with game releases. He did not choose or even know which game this particular intro would accompany.
+I recall writing this intro in July 1988 while a member of Defjam (recollection recorded on 25 December 2026). The exact first release date remains unknown. I developed standalone intros and handed them over to the group, whose members supplied release-specific scrolltexts and used them with game releases. I did not choose or even know which game this particular intro would accompany.
 
 The surviving version is associated with *Trivial Pursuit – A New Beginning*, a Defjam and Red Sector Inc. release catalogued by [Demozoo](https://demozoo.org/productions/393852/). The archive, `Defjam&RSI-CrTrivialPursuit.dms`, contains the intro alone. Demozoo also lists it on U.G.A Software's December 1988 compilation *Intros 4*. That is a later distribution; the original release day is not established here.
 
 This restoration uses the descriptive title **Defjam Intro**, rather than naming the work after the game it happened to accompany. The historical scroller spells its subtitle “A New Begining”; the preserved and editable display text retains that spelling and its release context.
 
-## Known reuse
+## Known Reuse
 
-Fenzie remembers that the group reused this intro frequently during 1988–89. The following catalog entries have visually matching screenshots: the distinctive rippling outlined Defjam logo, starfield and twin orange scrollers with magenta rules. They are also indexed under the same soundtrack. The earliest dated example found so far is 27 July 1988, consistent with Fenzie's recollection of writing it that summer. This dates known circulation, not the first release. These are visually matching variants rather than verified byte-identical binaries; credits for release-specific text and cracking are distinct from the original intro code.
+I remember that the group reused this intro frequently during 1988–89. The following catalog entries have visually matching screenshots: the distinctive rippling outlined Defjam logo, starfield and twin orange scrollers with magenta rules. They are also indexed under the same soundtrack. The earliest dated example found so far is 27 July 1988, consistent with my recollection of writing it that summer. This dates known circulation, not the first release. These are visually matching variants rather than verified byte-identical binaries; credits for release-specific text and cracking are distinct from the original intro code.
 
 | Catalog date | Edition |
 | --- | --- |
@@ -31,7 +31,7 @@ Fenzie remembers that the group reused this intro frequently during 1988–89. T
 | 1988 | [Questron II v1.1](https://demozoo.org/productions/240484/) |
 | 1988 | [Bomb Jack](https://demozoo.org/productions/240439/) |
 | 1988 | [Dr. T's D110 Editor](https://demozoo.org/productions/393902/) |
-| 1989 | [Amiga Tetris](https://demozoo.org/productions/240432/) (also recognized by Fenzie) |
+| 1989 | [Amiga Tetris](https://demozoo.org/productions/240432/) (I also recognize this version) |
 | 1989 | [GFA-Basic 3.02](https://demozoo.org/productions/231123/) |
 | 1989 | [TV-Show v1.03](https://demozoo.org/productions/231176/) |
 | 1989 | [TV-Text v1.11](https://demozoo.org/productions/231177/) |
@@ -46,13 +46,6 @@ A curved, outlined Defjam logo ripples across the center of the screen over a wh
 | **Refined** | Maintained assembler in `src/`, built as `build/DefJam-2026` |
 
 The supplied disk boots through a startup sequence containing only the command `6`. The Amiga HUNK executable `6` loads companion data from `DEFJAM2`. There is no separate game executable on the supplied filesystem.
-
-## Original Credits
-
-- **Code:** [Fenzie](https://demozoo.org/sceners/4077/), who wrote the original intro for Defjam in 1988 and confirmed his authorship during the restoration in December 2026. See also the [Demozoo release record](https://demozoo.org/productions/393852/).
-- **Original group:** Defjam. The surviving release-specific edition carries the Defjam and Red Sector Inc. names.
-- **Music:** [*Ganymed*, credited to Dr. Nobody](https://demozoo.org/music/241712/), per the catalog. The recovered audio data contains a **Beathoven 1.09** banner crediting Thomas Lopatic for the sequencer/synthesizer.
-- **Graphics and release-specific scrolltext:** individual credits remain unconfirmed. The scroll identifies Lorien as a graphics designer in the group roster, but does not specifically attribute the graphics in this intro to him. The text was supplied as part of the group's release process, rather than identifying the intro's original title or authorship.
 
 ## Original Scrolltext
 
@@ -104,12 +97,12 @@ Browse the [original logo plane](assets/preview/defjam-logo.png) and the [scroll
 Install **vasm** (`vasmm68k_mot`) and **vlink** on PATH. The Refined build uses only the source and local assets, not the preserved disk, intermediate analysis files or a separate template checkout.
 
 - **Cmd+Shift+B** runs **Amiga: Build** and produces `build/DefJam-2026`.
-- **Copperline / Refined / A500 / KS1.3** starts the executable directly.
+- **CL 1.3** starts the executable directly.
 - **Amiga: ADF Refined** builds `build/DefJam-2026.adf` with `copperline-ctl`.
 - **Amiga: ADF Original** uses Python 3 and xDMS to check and decode the untouched archive into `build/DefJam-Original.adf`.
 - **Left click** to return to AmigaDOS.
 
-For the A1000 profiles, let the Kickstart disk load, then select the demo disk with Cmd+D at the Workbench disk prompt.
+For manual A1000 Copperline testing, let the Kickstart disk load, then select the demo disk with Cmd+D at the Workbench disk prompt.
 
 Emulator tools and legally obtained firmware are configured in VS Code user settings, not bundled.
 
@@ -139,3 +132,10 @@ The unpacked image was captured at `$40000–$79FFF`, at the original entry poin
 - xDMS, IRA, vasm, vlink and [Copperline](https://github.com/CopperlineHQ/Copperline), used in the restoration and validation.
 
 Historical code, graphics and music retain their respective attribution. Preservation does not establish a new license or permission to redistribute them.
+
+## Original Credits
+
+- **Code:** [Mr Magoo / Fenzie](https://demozoo.org/sceners/4077/) (Robert Palmqvist). I wrote the original intro for Defjam in 1988. See also the [Demozoo release record](https://demozoo.org/productions/393852/).
+- **Original group:** Defjam. The surviving release-specific edition carries the Defjam and Red Sector Inc. names.
+- **Music:** [*Ganymed*, credited to Dr. Nobody](https://demozoo.org/music/241712/), per the catalog. The recovered audio data contains a **Beathoven 1.09** banner crediting Thomas Lopatic for the sequencer/synthesizer.
+- **Graphics and release-specific scrolltext:** individual credits remain unconfirmed. The scroll identifies Lorien (Petrus Kärkkäinen) as a graphics designer in the group roster, but does not specifically attribute the graphics in this intro to him. The text was supplied as part of the group's release process, rather than identifying the intro's original title or authorship.
